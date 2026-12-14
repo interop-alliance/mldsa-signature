@@ -3,19 +3,32 @@
 ## Overview
 
 TypeScript library providing ML-DSA Data Integrity cryptosuites for use with
-`@interop/data-integrity-proof` and `@interop/jsonld-signatures`. It currently
-ships one suite, `mldsa44-jcs-2024` (JCS canonicalization, ML-DSA-44 keys). Keys
-come from `@interop/mldsa-multikey`.
+`@interop/data-integrity-proof` and `@interop/jsonld-signatures`. It ships three
+JCS suites. Keys come from `@interop/mldsa-multikey`.
+
+| Suite              | Key algorithm | Hash    |
+| ------------------ | ------------- | ------- |
+| `mldsa44-jcs-2024` | ML-DSA-44     | SHA-256 |
+| `mldsa65-jcs-2024` | ML-DSA-65     | SHA-384 |
+| `mldsa87-jcs-2024` | ML-DSA-87     | SHA-512 |
+
+`mldsa87-jcs-2024` is not yet in the Quantum Resistant Cryptosuites
+specification. It follows the pattern of the other two.
 
 ### Source layout
 
-- `src/core/` -- pieces that every suite shares: the verifier factory, the
-  required algorithm list, and SHA-256.
-- `src/mldsa44-jcs-2024/` -- the JCS suite: canonicalization, verify data, and
-  proof value encoding. A new suite gets its own sibling directory and its own
+- `src/core/` -- pieces that every suite shares: JCS canonicalization, verify
+  data, proof value encoding, the verifier factory, and the cryptosuite
+  factories. The hash functions come from `sha256digest()`, `sha384digest()` and
+  `sha512digest()` in `@interop/data-integrity-proof`.
+- `src/mldsa44-jcs-2024/`, `src/mldsa65-jcs-2024/`, `src/mldsa87-jcs-2024/` --
+  one directory per suite. Each one sets the suite name, the key algorithm, and
+  the hash function. A new suite gets its own sibling directory and its own
   subpath export in `package.json`.
+- `test/fixtures/` -- signed documents from other implementations. Do not
+  reformat them.
 
-The suite ships as two factory functions, `createSignCryptosuite()` and
+Each suite ships as two factory functions, `createSignCryptosuite()` and
 `createVerifyCryptosuite()`. Their results are passed to
 `new DataIntegrityProof({ cryptosuite, signer })`.
 

@@ -8,14 +8,6 @@ const secretSeedMultibase = 'umiYgr1lhXtNROU7_wgoyaVc3nqkO5pF78hBBLrwoZBdLbQ'
 const id =
   'https://example.edu/issuers/565049#zQmawLbWnRPXEYtgjsXW3QCuvkLeSTB6egTNe4B58oiFMTN'
 
-export const mockPublicMldsaMultikey = {
-  '@context': 'https://w3id.org/security/multikey/v1',
-  type: 'Multikey',
-  controller,
-  id,
-  publicKeyMultibase
-}
-
 export const mldsaMultikeyKeyPair = {
   '@context': 'https://w3id.org/security/multikey/v1',
   type: 'Multikey',
@@ -30,8 +22,7 @@ export const controllerDocMldsaMultikey = {
     'https://www.w3.org/ns/did/v1',
     'https://w3id.org/security/multikey/v1'
   ],
-  id: 'https://example.edu/issuers/565049',
-  assertionMethod: [mockPublicMldsaMultikey]
+  id: controller
 }
 
 export const credential = {

@@ -3,8 +3,6 @@
  */
 import type { IProofDescription } from '@interop/data-integrity-core'
 import { concatBytes } from '@noble/hashes/utils.js'
-import { sha256 } from '../core/sha256.js'
-import { name } from './name.js'
 
 /**
  * The proof options and the document that they apply to.
@@ -27,15 +25,29 @@ export type CreateVerifyDataFn = (
 ) => Promise<Uint8Array>
 
 /**
+ * Hashes a string, using the hash function that a cryptosuite requires.
+ */
+export type DigestFn = (options: { string: string }) => Promise<Uint8Array>
+
+/**
  * Builds a `createVerifyData` function around the given modification step.
  *
- * @param modifyProofOptionsAndDocument {Function} The step that adjusts the
- *   proof options and the document before they are canonicalized.
+ * @param options {object}
+ * @param options.name {string} The name of the cryptosuite.
+ * @param options.digest {DigestFn} The hash function of the cryptosuite.
+ * @param options.modifyProofOptionsAndDocument {Function} The step that
+ *   adjusts the proof options and the document before they are canonicalized.
  * @returns {CreateVerifyDataFn} The `createVerifyData` function.
  */
-export function createVerifyDataFn(
+export function createVerifyDataFn({
+  name,
+  digest,
+  modifyProofOptionsAndDocument
+}: {
+  name: string
+  digest: DigestFn
   modifyProofOptionsAndDocument: (options: ProofAndDocument) => void
-): CreateVerifyDataFn {
+}): CreateVerifyDataFn {
   return async function ({ cryptosuite, document, proof }) {
     if (cryptosuite?.name !== name) {
       throw new TypeError(`"cryptosuite.name" must be "${name}".`)
@@ -48,9 +60,9 @@ export function createVerifyDataFn(
     // await both jcs proof hash and jcs document hash
     const [proofHash, docHash] = await Promise.all([
       // canonize and hash proof
-      cryptosuite.canonize(proofOptions).then(sha256),
+      cryptosuite.canonize(proofOptions).then(string => digest({ string })),
       // canonize and hash document
-      cryptosuite.canonize(document).then(sha256)
+      cryptosuite.canonize(document).then(string => digest({ string }))
     ])
 
     // concatenate hash of jcs proof options and hash of jcs document

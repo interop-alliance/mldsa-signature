@@ -11,9 +11,12 @@ importers:
       '@interop/data-integrity-core':
         specifier: ^8.14.0
         version: 8.14.0
+      '@interop/data-integrity-proof':
+        specifier: ^3.6.0
+        version: 3.6.0
       '@interop/mldsa-multikey':
-        specifier: ^2.0.1
-        version: 2.0.1
+        specifier: ^2.4.0
+        version: 2.4.0
       '@noble/hashes':
         specifier: ^2.5.0
         version: 2.5.0
@@ -27,9 +30,6 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
-      '@interop/data-integrity-proof':
-        specifier: ^3.4.8
-        version: 3.4.8
       '@interop/jsonld-signatures':
         specifier: ^11.9.0
         version: 11.9.0
@@ -203,8 +203,8 @@ packages:
     resolution: {integrity: sha512-APxgtydewONmJi8Xex/RhrN7YUL5gYVFzu+ahy3xrH+ClBa2jjf7ZVzfRzasH4JSP6CJWFhUC86ttrG8HRviYQ==}
     engines: {node: '>=24.0'}
 
-  '@interop/data-integrity-proof@3.4.8':
-    resolution: {integrity: sha512-4L7WlVxw4D7gQ80RWP40GVlAIq2ptY4qqKH863k3iy+LJAuNnPes8RrVwxzKv0FUEjFI8AdrZ/fdnLD2yoCr5A==}
+  '@interop/data-integrity-proof@3.6.0':
+    resolution: {integrity: sha512-N2NkOBmt09Q7XbJY8OrGzwgXEqQKS6keo2tbC1cgWAWZ+oevZ4WFtxWxMqr4U/FakOF6H+7HPsACIpHbI9KMhQ==}
     engines: {node: '>=24.0'}
 
   '@interop/did-io@4.3.0':
@@ -250,8 +250,8 @@ packages:
     resolution: {integrity: sha512-6c8dnoQNIiL25Q4YovC1a44mREO1lzW3F/lmvdwbAMMbhtGGRoQeqo1H4diwNhBzaxRrUMXrAIwbM26POmI/Yg==}
     engines: {node: '>=24.0'}
 
-  '@interop/mldsa-multikey@2.0.1':
-    resolution: {integrity: sha512-0rBC6Fxtb2J5HMdpTnY9hObpwc9he4EsjdqY/FazTVWRbqfXy1Qaev3sxtSOdzhg8ZEgVyulKde55kWJ9vTcKA==}
+  '@interop/mldsa-multikey@2.4.0':
+    resolution: {integrity: sha512-t68Z4vo73vioNOlJkama1pUnE+WnnDJ+lppG8pIXroPepmxh0eI2+GyOFeNzg9CgEyHBq7WfD2mA1BLE1CTH3Q==}
     engines: {node: '>=24.0'}
     peerDependencies:
       react-native-get-random-values: '>=1.8.0'
@@ -1262,7 +1262,7 @@ snapshots:
     dependencies:
       '@scure/base': 2.5.1
 
-  '@interop/data-integrity-proof@3.4.8':
+  '@interop/data-integrity-proof@3.6.0':
     dependencies:
       '@interop/data-integrity-core': 8.14.0
       '@interop/jsonld-signatures': 11.9.0
@@ -1330,7 +1330,7 @@ snapshots:
     dependencies:
       lru-cache: 11.6.0
 
-  '@interop/mldsa-multikey@2.0.1':
+  '@interop/mldsa-multikey@2.4.0':
     dependencies:
       '@interop/data-integrity-core': 8.14.0
       '@noble/hashes': 2.5.0
