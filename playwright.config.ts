@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// Must match the dev server port in vite.config.ts.
+const baseURL = 'http://localhost:5184'
+
 export default defineConfig({
   testDir: './test/browser',
   fullyParallel: true,
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:5184',
+    baseURL,
     trace: 'on-first-retry'
   },
   projects: [
@@ -19,7 +22,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm run dev',
-    url: 'http://localhost:5184/test/index.html',
+    url: `${baseURL}/test/index.html`,
     reuseExistingServer: !process.env.CI
   }
 })

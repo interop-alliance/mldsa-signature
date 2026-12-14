@@ -2,19 +2,9 @@
  * Copyright (c) 2023-2026 Digital Bazaar, Inc.
  */
 import type { IProofDescription } from '@interop/data-integrity-core'
+import { concatBytes } from '@noble/hashes/utils.js'
 import { sha256 } from '../core/sha256.js'
 import { name } from './name.js'
-
-/**
- * A function that canonicalizes a JSON value to a string.
- */
-type CanonizeFn = (input: unknown) => Promise<string>
-
-/**
- * A step that adjusts the proof options and the document before they are
- * canonicalized.
- */
-type ModifyProofOptionsAndDocumentFn = (options: ProofAndDocument) => void
 
 /**
  * The proof options and the document that they apply to.
@@ -29,19 +19,22 @@ interface ProofAndDocument {
  */
 export type CreateVerifyDataFn = (
   options: ProofAndDocument & {
-    cryptosuite: { name?: string; canonize: CanonizeFn }
+    cryptosuite: {
+      name?: string
+      canonize: (input: unknown) => Promise<string>
+    }
   }
 ) => Promise<Uint8Array>
 
 /**
  * Builds a `createVerifyData` function around the given modification step.
  *
- * @param modifyProofOptionsAndDocument {ModifyProofOptionsAndDocumentFn} The
- *   step to run before canonicalization.
+ * @param modifyProofOptionsAndDocument {Function} The step that adjusts the
+ *   proof options and the document before they are canonicalized.
  * @returns {CreateVerifyDataFn} The `createVerifyData` function.
  */
 export function createVerifyDataFn(
-  modifyProofOptionsAndDocument: ModifyProofOptionsAndDocumentFn
+  modifyProofOptionsAndDocument: (options: ProofAndDocument) => void
 ): CreateVerifyDataFn {
   return async function ({ cryptosuite, document, proof }) {
     if (cryptosuite?.name !== name) {
@@ -61,7 +54,7 @@ export function createVerifyDataFn(
     ])
 
     // concatenate hash of jcs proof options and hash of jcs document
-    return _concat(proofHash, docHash)
+    return concatBytes(proofHash, docHash)
   }
 }
 
@@ -124,18 +117,4 @@ export function modifySignProofOptionsAndDocument({
  */
 function _toArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [value]
-}
-
-/**
- * Concatenates two byte arrays.
- *
- * @param b1 {Uint8Array} The first byte array.
- * @param b2 {Uint8Array} The second byte array.
- * @returns {Uint8Array} The concatenated bytes.
- */
-function _concat(b1: Uint8Array, b2: Uint8Array): Uint8Array {
-  const rval = new Uint8Array(b1.length + b2.length)
-  rval.set(b1, 0)
-  rval.set(b2, b1.length)
-  return rval
 }

@@ -2,7 +2,7 @@
  * Copyright (c) 2023-2026 Digital Bazaar, Inc.
  */
 import type { ISigner } from '@interop/data-integrity-core'
-import { base64url } from '../baseX.js'
+import { base64urlnopad } from '@scure/base'
 
 /**
  * Signs the verify data and encodes the signature as a multibase base64url
@@ -23,5 +23,5 @@ export async function createProofValue({
 }): Promise<string> {
   const { signer } = dataIntegrityProof
   const signatureBytes = await signer.sign({ data: verifyData })
-  return 'u' + base64url.encode(signatureBytes)
+  return 'u' + base64urlnopad.encode(signatureBytes)
 }

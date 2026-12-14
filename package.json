@@ -76,7 +76,6 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"*.md\"",
     "lint": "eslint src test",
     "prepare": "pnpm run build",
-    "rebuild": "pnpm run clear && pnpm run build",
     "typecheck": "tsc -p tsconfig.dev.json",
     "test": "pnpm run fix && pnpm run lint && pnpm run typecheck && pnpm run test:node && pnpm run test:browser",
     "test:browser": "playwright test",
