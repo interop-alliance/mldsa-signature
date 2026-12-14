@@ -12,8 +12,11 @@ importers:
         specifier: ^8.14.0
         version: 8.14.0
       '@interop/mldsa-multikey':
-        specifier: link:../mldsa-multikey
-        version: link:../mldsa-multikey
+        specifier: ^2.0.1
+        version: 2.0.1
+      '@noble/hashes':
+        specifier: ^2.5.0
+        version: 2.5.0
       '@scure/base':
         specifier: ^2.5.1
         version: 2.5.1
@@ -247,6 +250,15 @@ packages:
     resolution: {integrity: sha512-6c8dnoQNIiL25Q4YovC1a44mREO1lzW3F/lmvdwbAMMbhtGGRoQeqo1H4diwNhBzaxRrUMXrAIwbM26POmI/Yg==}
     engines: {node: '>=24.0'}
 
+  '@interop/mldsa-multikey@2.0.1':
+    resolution: {integrity: sha512-0rBC6Fxtb2J5HMdpTnY9hObpwc9he4EsjdqY/FazTVWRbqfXy1Qaev3sxtSOdzhg8ZEgVyulKde55kWJ9vTcKA==}
+    engines: {node: '>=24.0'}
+    peerDependencies:
+      react-native-get-random-values: '>=1.8.0'
+    peerDependenciesMeta:
+      react-native-get-random-values:
+        optional: true
+
   '@interop/security-document-loader@10.1.6':
     resolution: {integrity: sha512-FMWqpj9KYZw29bAl41RBnRXixoJKPvvs3Jup5LEYzSpKfc6bt8ywkAI8F9zmgFmJNlZyzx9LJWm09sM35d8cRA==}
     engines: {node: '>=24.0'}
@@ -286,6 +298,10 @@ packages:
 
   '@noble/hashes@2.5.0':
     resolution: {integrity: sha512-SJV8dKyHXdSX3YveupF9LGoP5fzCZVsB0uC9m30zc0b3/K6yElQq4VKAaCnw06yr2/sznoE7FrBBFRVtiUi7nA==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/post-quantum@0.8.0':
+    resolution: {integrity: sha512-9ce7fJde2iItyW7zUS4GH3d3xhOshmLs9+a7Lv1nKyNELuLs0ylq9+wT6ASuERGjac0wH0MqaNlMcCAJRDYAtw==}
     engines: {node: '>= 20.19.0'}
 
   '@oxc-project/types@0.161.0':
@@ -1314,6 +1330,13 @@ snapshots:
     dependencies:
       lru-cache: 11.6.0
 
+  '@interop/mldsa-multikey@2.0.1':
+    dependencies:
+      '@interop/data-integrity-core': 8.14.0
+      '@noble/hashes': 2.5.0
+      '@noble/post-quantum': 0.8.0
+      '@scure/base': 2.5.1
+
   '@interop/security-document-loader@10.1.6':
     dependencies:
       '@digitalbazaar/data-integrity-context': 2.0.1
@@ -1373,6 +1396,11 @@ snapshots:
   '@noble/ed25519@3.3.0': {}
 
   '@noble/hashes@2.5.0': {}
+
+  '@noble/post-quantum@0.8.0':
+    dependencies:
+      '@noble/curves': 2.5.0
+      '@noble/hashes': 2.5.0
 
   '@oxc-project/types@0.161.0': {}
 
