@@ -1,6 +1,6 @@
 # @interop/mldsa-signature Changelog
 
-## 2.0.2 - TBD
+## 2.0.2 - 2026-12-14
 
 ### Changed
 

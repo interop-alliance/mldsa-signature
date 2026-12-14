@@ -1,6 +1,6 @@
 {
   "name": "@interop/mldsa-signature",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "ML-DSA Data Integrity cryptosuites (mldsa44-jcs-2024, mldsa65-jcs-2024, mldsa87-jcs-2024) for use with jsonld-signatures, in TypeScript.",
   "homepage": "https://github.com/interop-alliance/mldsa-signature",
   "repository": {
