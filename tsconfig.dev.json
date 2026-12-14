@@ -9,7 +9,6 @@
     // there is no output layout to enforce. Also used as eslint's typed project.
     "noEmit": true,
     "declaration": false,
-    "declarationMap": false,
     "rootDir": "."
   },
   "include": [

@@ -14,7 +14,6 @@ come from `@interop/mldsa-multikey`.
 - `src/mldsa44-jcs-2024/` -- the JCS suite: canonicalization, verify data, and
   proof value encoding. A new suite gets its own sibling directory and its own
   subpath export in `package.json`.
-- `src/baseX.ts` -- encodings, re-exported from `@scure/base`.
 
 The suite ships as two factory functions, `createSignCryptosuite()` and
 `createVerifyCryptosuite()`. Their results are passed to
