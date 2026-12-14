@@ -16,6 +16,9 @@
 - Convert the source to TypeScript.
 - Replace `base64url-universal` with `@scure/base`.
 - Run tests with vitest and playwright.
+- Hash with `node:crypto` in Node.js, WebCrypto in browsers, and `@noble/hashes`
+  in React Native, selected by the `browser` and `react-native` fields in
+  `package.json`.
 
 ## 1.0.0 - 2026-05-26
 

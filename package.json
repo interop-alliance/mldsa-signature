@@ -25,8 +25,13 @@
     }
   },
   "module": "./dist/index.js",
-  "browser": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "browser": {
+    "./dist/core/sha256.js": "./dist/core/sha256-browser.js"
+  },
+  "react-native": {
+    "./dist/core/sha256.js": "./dist/core/sha256-reactnative.js"
+  },
   "sideEffects": false,
   "files": [
     "dist",
@@ -36,7 +41,8 @@
   ],
   "dependencies": {
     "@interop/data-integrity-core": "^8.14.0",
-    "@interop/mldsa-multikey": "link:../mldsa-multikey",
+    "@interop/mldsa-multikey": "^2.0.1",
+    "@noble/hashes": "^2.5.0",
     "@scure/base": "^2.5.1",
     "canonicalize": "^3.0.0"
   },
