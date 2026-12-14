@@ -1,5 +1,12 @@
 # @interop/mldsa-signature Changelog
 
+## 2.0.2 - TBD
+
+### Changed
+
+- SHA-2 digests come from `@interop/data-integrity-core/sha2digest`.
+  `@interop/data-integrity-proof` is no longer a runtime dependency.
+
 ## 2.0.1 - 2026-12-14
 
 ### Changed

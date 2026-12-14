@@ -1,7 +1,7 @@
 /*!
  * Copyright (c) 2023-2026 Digital Bazaar, Inc.
  */
-import { sha512digest } from '@interop/data-integrity-proof'
+import { sha512digest } from '@interop/data-integrity-core/sha2digest'
 import {
   createSignCryptosuite as createSign,
   createVerifyCryptosuite as createVerify,

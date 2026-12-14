@@ -46,8 +46,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@interop/data-integrity-core": "^8.15.0",
-    "@interop/data-integrity-proof": "^3.6.0",
+    "@interop/data-integrity-core": "^8.16.0",
     "@interop/mldsa-multikey": "^2.4.0",
     "@noble/hashes": "^2.5.0",
     "@scure/base": "^2.5.1",
@@ -55,6 +54,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@interop/data-integrity-proof": "^3.6.1",
     "@interop/jsonld-signatures": "^11.9.0",
     "@interop/security-document-loader": "^10.1.6",
     "@playwright/test": "^1.66.0",
@@ -89,6 +89,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }
