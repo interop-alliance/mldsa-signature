@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@interop/data-integrity-core':
-        specifier: ^8.14.0
-        version: 8.14.0
+        specifier: ^8.15.0
+        version: 8.15.0
       '@interop/data-integrity-proof':
         specifier: ^3.6.0
         version: 3.6.0
@@ -23,9 +23,9 @@ importers:
       '@scure/base':
         specifier: ^2.5.1
         version: 2.5.1
-      canonicalize:
+      json-canonicalize:
         specifier: ^3.0.0
-        version: 3.0.0
+        version: 3.0.1
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -201,6 +201,10 @@ packages:
 
   '@interop/data-integrity-core@8.14.0':
     resolution: {integrity: sha512-APxgtydewONmJi8Xex/RhrN7YUL5gYVFzu+ahy3xrH+ClBa2jjf7ZVzfRzasH4JSP6CJWFhUC86ttrG8HRviYQ==}
+    engines: {node: '>=24.0'}
+
+  '@interop/data-integrity-core@8.15.0':
+    resolution: {integrity: sha512-6HAaY0sWMe3WGZppby+6SoQ5B5ASo/kVzCei2UpV/kUklq3OXDPAR6195PdNVRCCvDSQjIhpzZH86/5/Gv1IOA==}
     engines: {node: '>=24.0'}
 
   '@interop/data-integrity-proof@3.6.0':
@@ -566,11 +570,6 @@ packages:
     resolution: {integrity: sha512-F705O3xrsUtgt98j7leetNhTWPe+5S72rlL5O4jA1pKqBVQ/dT1O1D6PFxmSXvc0SUOinWS57DKx0I3CHrXJHQ==}
     hasBin: true
 
-  canonicalize@3.0.0:
-    resolution: {integrity: sha512-yYLfHyDMIXRyRqsKBRLX023riFLpXY2YOfdtqKXZRZy9qsfOJ9U+4F9YZL7MEzL5+ziN2x2nlBvY/Voi3EBljA==}
-    engines: {node: '>=18'}
-    hasBin: true
-
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
@@ -751,6 +750,10 @@ packages:
 
   js-tokens@10.0.2:
     resolution: {integrity: sha512-DXL98F5NsFBwDz7kcb4UUlrg9ePDgBCPjK4inUYi5gahxsTrKNW8Oh6F3WAuh7hntbP41EL/DkUYccRsDfLQLQ==}
+
+  json-canonicalize@3.0.1:
+    resolution: {integrity: sha512-xEzkTucfHhDooWOSMOvrlll9oTk6/mXZIerF2DFWA2chHZsnc2zrmAKjVOyDbSYHr0e3Djx9F89nZ3U2Bn+lSw==}
+    engines: {node: '>=8.5'}
 
   json-schema-traverse@0.4.1:
     resolution: {integrity: sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==}
@@ -1262,6 +1265,10 @@ snapshots:
     dependencies:
       '@scure/base': 2.5.1
 
+  '@interop/data-integrity-core@8.15.0':
+    dependencies:
+      '@scure/base': 2.5.1
+
   '@interop/data-integrity-proof@3.6.0':
     dependencies:
       '@interop/data-integrity-core': 8.14.0
@@ -1640,8 +1647,6 @@ snapshots:
 
   canonicalize@2.1.0: {}
 
-  canonicalize@3.0.0: {}
-
   chai@6.3.0: {}
 
   credentials-context@2.0.0: {}
@@ -1804,6 +1809,8 @@ snapshots:
   isexe@2.0.0: {}
 
   js-tokens@10.0.2: {}
+
+  json-canonicalize@3.0.1: {}
 
   json-schema-traverse@0.4.1: {}
 

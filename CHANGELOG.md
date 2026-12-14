@@ -1,5 +1,12 @@
 # @interop/mldsa-signature Changelog
 
+## 2.0.1 - TBD
+
+### Changed
+
+- JCS canonicalization uses `json-canonicalize` in place of `canonicalize`.
+  Output is unchanged for valid JSON input.
+
 ## 2.0.0 - 2026-12-14
 
 ### Added

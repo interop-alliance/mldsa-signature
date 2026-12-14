@@ -1,7 +1,7 @@
 /*!
  * Copyright (c) 2023-2026 Digital Bazaar, Inc.
  */
-import canonicalize from 'canonicalize'
+import { canonicalize } from 'json-canonicalize'
 
 /**
  * Canonicalizes a JSON value with the JSON Canonicalization Scheme (JCS,
@@ -11,5 +11,5 @@ import canonicalize from 'canonicalize'
  * @returns {Promise<string>} The canonical JSON string.
  */
 export async function canonize(input: unknown): Promise<string> {
-  return canonicalize(input) as string
+  return canonicalize(input)
 }
