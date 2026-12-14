@@ -1,13 +1,13 @@
 {
-  "name": "@interop/mldsa-cryptosuite",
+  "name": "@interop/mldsa-signature",
   "version": "1.0.1-0",
-  "description": "An ML-DSA Data Integrity cryptosuite (mldsa44-jcs-2024) for use with jsonld-signatures, in TypeScript.",
-  "homepage": "https://github.com/interop-alliance/mldsa-cryptosuite",
+  "description": "ML-DSA Data Integrity cryptosuites (mldsa44-jcs-2024, mldsa65-jcs-2024, mldsa87-jcs-2024) for use with jsonld-signatures, in TypeScript.",
+  "homepage": "https://github.com/interop-alliance/mldsa-signature",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/interop-alliance/mldsa-cryptosuite.git"
+    "url": "git+https://github.com/interop-alliance/mldsa-signature.git"
   },
-  "bugs": "https://github.com/interop-alliance/mldsa-cryptosuite/issues",
+  "bugs": "https://github.com/interop-alliance/mldsa-signature/issues",
   "license": "BSD-3-Clause",
   "type": "module",
   "exports": {
@@ -22,16 +22,22 @@
       "react-native": "./dist/mldsa44-jcs-2024/index.js",
       "import": "./dist/mldsa44-jcs-2024/index.js",
       "default": "./dist/mldsa44-jcs-2024/index.js"
+    },
+    "./mldsa65-jcs-2024": {
+      "types": "./dist/mldsa65-jcs-2024/index.d.ts",
+      "react-native": "./dist/mldsa65-jcs-2024/index.js",
+      "import": "./dist/mldsa65-jcs-2024/index.js",
+      "default": "./dist/mldsa65-jcs-2024/index.js"
+    },
+    "./mldsa87-jcs-2024": {
+      "types": "./dist/mldsa87-jcs-2024/index.d.ts",
+      "react-native": "./dist/mldsa87-jcs-2024/index.js",
+      "import": "./dist/mldsa87-jcs-2024/index.js",
+      "default": "./dist/mldsa87-jcs-2024/index.js"
     }
   },
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "browser": {
-    "./dist/core/sha256.js": "./dist/core/sha256-browser.js"
-  },
-  "react-native": {
-    "./dist/core/sha256.js": "./dist/core/sha256-reactnative.js"
-  },
   "sideEffects": false,
   "files": [
     "dist",
@@ -41,14 +47,14 @@
   ],
   "dependencies": {
     "@interop/data-integrity-core": "^8.14.0",
-    "@interop/mldsa-multikey": "^2.0.1",
+    "@interop/data-integrity-proof": "^3.6.0",
+    "@interop/mldsa-multikey": "^2.4.0",
     "@noble/hashes": "^2.5.0",
     "@scure/base": "^2.5.1",
     "canonicalize": "^3.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@interop/data-integrity-proof": "^3.4.8",
     "@interop/jsonld-signatures": "^11.9.0",
     "@interop/security-document-loader": "^10.1.6",
     "@playwright/test": "^1.66.0",

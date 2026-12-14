@@ -1,9 +1,9 @@
-# ML-DSA Data Integrity Cryptosuite _(@interop/mldsa-cryptosuite)_
+# ML-DSA Data Integrity Cryptosuite _(@interop/mldsa-signature)_
 
-[![CI](https://github.com/interop-alliance/mldsa-cryptosuite/actions/workflows/ci.yml/badge.svg)](https://github.com/interop-alliance/mldsa-cryptosuite/actions/workflows/ci.yml)
-[![NPM Version](https://img.shields.io/npm/v/@interop/mldsa-cryptosuite.svg)](https://npm.im/@interop/mldsa-cryptosuite)
+[![CI](https://github.com/interop-alliance/mldsa-signature/actions/workflows/ci.yml/badge.svg)](https://github.com/interop-alliance/mldsa-signature/actions/workflows/ci.yml)
+[![NPM Version](https://img.shields.io/npm/v/@interop/mldsa-signature.svg)](https://npm.im/@interop/mldsa-signature)
 
-> ML-DSA JCS 2024 Data Integrity Cryptosuite for use with jsonld-signatures.
+> ML-DSA JCS 2024 Data Integrity Cryptosuites for use with jsonld-signatures.
 
 ## Table of Contents
 
@@ -22,10 +22,23 @@ For use with
 v11.0 and above, and
 [`@interop/data-integrity-proof`](https://github.com/interop-alliance/data-integrity-proof).
 
-This package provides the `mldsa44-jcs-2024` cryptosuite. Keys come from
+This package provides three cryptosuites. Keys come from
 [`@interop/mldsa-multikey`](https://github.com/interop-alliance/mldsa-multikey).
 
-This cryptosuite uses the JSON Canonicalization Scheme (JCS) instead of RDF
+| Cryptosuite        | Key algorithm | NIST security category | Hash    |
+| ------------------ | ------------- | ---------------------- | ------- |
+| `mldsa44-jcs-2024` | ML-DSA-44     | 2                      | SHA-256 |
+| `mldsa65-jcs-2024` | ML-DSA-65     | 3                      | SHA-384 |
+| `mldsa87-jcs-2024` | ML-DSA-87     | 5                      | SHA-512 |
+
+The `mldsa87-jcs-2024` cryptosuite is not yet part of the Quantum Resistant
+Cryptosuites specification. It follows the pattern of the other two, and may
+change when the specification defines it.
+
+All three encode `proofValue` as multibase base64url without padding (the `u`
+header).
+
+These cryptosuites use the JSON Canonicalization Scheme (JCS) instead of RDF
 Dataset Canonicalization (RDFC). As a result, documents are signed as JSON
 objects rather than as normalized RDF n-quads, which means undefined terms and
 relative type URLs are not rejected during signing.
@@ -33,7 +46,7 @@ relative type URLs are not rejected during signing.
 See also related specs:
 
 - [Verifiable Credential Data Integrity](https://www.w3.org/TR/vc-data-integrity-1.1/)
-- [Quantum Resistant Cryptosuites](https://www.w3.org/TR/quantum-resistant-cryptosuites-1.0/)
+- [Quantum Resistant Cryptosuites](https://www.w3.org/TR/vc-di-quantum-resistant-1.0/)
 
 ### Differences from upstream
 
@@ -41,19 +54,21 @@ This library is a fork of
 [`@digitalbazaar/mldsa44-jcs-2024-cryptosuite`](https://github.com/digitalbazaar/mldsa44-jcs-2024-cryptosuite)
 `1.0.0`. It differs from upstream in these ways:
 
-- Renamed to `@interop/mldsa-cryptosuite`.
+- Renamed to `@interop/mldsa-signature`.
 - Converted to TypeScript, and publishes type declarations.
 - Uses `@interop/mldsa-multikey` as the key library. Secret key seeds are
   serialized as `secretSeedMultibase`.
-- Adds the `@interop/mldsa-cryptosuite/mldsa44-jcs-2024` subpath export.
+- Adds the `mldsa65-jcs-2024` and `mldsa87-jcs-2024` cryptosuites.
+- Adds one subpath export per cryptosuite, such as
+  `@interop/mldsa-signature/mldsa44-jcs-2024`.
 - Requires Node.js 24 or later.
 
 ## Security
 
 As with any cryptographic implementation, the security of this library depends
 on correct key management. Secret keys must be protected and never transmitted
-or stored in plaintext. The ML-DSA-44 algorithm provides NIST security level 2
-post-quantum security.
+or stored in plaintext. ML-DSA-44, ML-DSA-65 and ML-DSA-87 provide NIST security
+categories 2, 3 and 5 of post-quantum security.
 
 Note that JCS canonicalization does not validate JSON-LD terms or relative URLs
 before signing. Implementers who require strict JSON-LD validation should use
@@ -68,17 +83,17 @@ and testing to ensure compatibility with this software.
 
 To install from NPM:
 
-https://www.npmjs.com/package/@interop/mldsa-cryptosuite
+https://www.npmjs.com/package/@interop/mldsa-signature
 
 ```sh
-npm install @interop/mldsa-cryptosuite
+npm install @interop/mldsa-signature
 ```
 
 To install locally (for development):
 
 ```sh
-git clone https://github.com/interop-alliance/mldsa-cryptosuite.git
-cd mldsa-cryptosuite
+git clone https://github.com/interop-alliance/mldsa-signature.git
+cd mldsa-signature
 pnpm install
 pnpm test
 ```
@@ -91,7 +106,7 @@ verifiable credential using this library:
 ```javascript
 import * as MldsaMultikey from '@interop/mldsa-multikey'
 import { DataIntegrityProof } from '@interop/data-integrity-proof'
-import { createSignCryptosuite } from '@interop/mldsa-cryptosuite'
+import { createSignCryptosuite } from '@interop/mldsa-signature'
 import jsigs from '@interop/jsonld-signatures'
 const {
   purposes: { AssertionProofPurpose }
@@ -223,7 +238,7 @@ This results in the following signed VC:
 To verify, pass the verify cryptosuite to `DataIntegrityProof`:
 
 ```javascript
-import { createVerifyCryptosuite } from '@interop/mldsa-cryptosuite'
+import { createVerifyCryptosuite } from '@interop/mldsa-signature'
 
 const result = await jsigs.verify(signedCredential, {
   suite: new DataIntegrityProof({ cryptosuite: createVerifyCryptosuite() }),
@@ -232,6 +247,32 @@ const result = await jsigs.verify(signedCredential, {
 })
 // result.verified === true
 ```
+
+### Choosing a cryptosuite
+
+The top-level `createSignCryptosuite()` and `createVerifyCryptosuite()` create
+the `mldsa44-jcs-2024` cryptosuite. Each cryptosuite also has its own export,
+with the same two functions:
+
+```javascript
+import { mldsa65Jcs2024 } from '@interop/mldsa-signature'
+// or, as a subpath import:
+// import { createSignCryptosuite } from '@interop/mldsa-signature/mldsa65-jcs-2024'
+
+const keyPair = await MldsaMultikey.generate({
+  algorithm: 'ML-DSA-65',
+  controller,
+  id: `${controller}#key-1`
+})
+
+const suite = new DataIntegrityProof({
+  signer: keyPair.signer(),
+  cryptosuite: mldsa65Jcs2024.createSignCryptosuite()
+})
+```
+
+The exports are `mldsa44Jcs2024`, `mldsa65Jcs2024` and `mldsa87Jcs2024`. The key
+algorithm must match the cryptosuite.
 
 ## Contribute
 
