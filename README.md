@@ -95,6 +95,7 @@ To install locally (for development):
 git clone https://github.com/interop-alliance/mldsa-signature.git
 cd mldsa-signature
 pnpm install
+pnpm exec playwright install chromium
 pnpm test
 ```
 

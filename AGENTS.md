@@ -62,8 +62,10 @@ Do not add test files to `tsconfig.json` — they would be emitted into `dist/`.
 
 The `dev` script exists solely to give Playwright a server that can serve and
 transform TypeScript source files on the fly. There is no browser app. The
-server runs on a dedicated port (5184, `strictPort`), so Playwright cannot reuse
-another checkout's dev server.
+server runs on a dedicated port (5184, `strictPort`), so Playwright does not
+pick up another repo's dev server. Outside CI, Playwright reuses a server that
+is already running on that port, including one from a second checkout of this
+repo.
 
 ### ESM & import paths
 
